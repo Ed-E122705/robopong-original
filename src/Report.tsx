@@ -3,6 +3,7 @@ import { HardwareImplementation } from './HardwareImplementation'
 import { PerceptionImplementation } from './PerceptionImplementation'
 import { PerceptionResults } from './PerceptionResults'
 import { FullStackResults } from './FullStackResults'
+import { TrajectoryDesign, TrajectoryImplementation, TrajectoryResults } from './TrajectoryPlanning'
 
 function DesignCriteria() {
   return <>
@@ -188,25 +189,19 @@ function LearningResults() {
       </svg>
       <figcaption><small>Black dot = selected checkpoint. Final hit rate at update 7,440 was 42.6%.</small></figcaption>
     </figure>
-    <p><strong>Hardware.</strong> We observed successful throws within the trained range. We have yet to measure a physical hit rate or landing error.</p>
+    <p><strong>Hardware.</strong> We observed successful throws within the trained range. The <a href="#/results/trajectory-planning">matched known-coordinate throwing experiments</a> compare measured first-contact error and repeatability for the deterministic and learned trajectories; these are distinct from cup-entry success rates.</p>
     <small>Simulation logs · <a href="https://github.com/abath104/106a-labs/blob/multiview-estimation/lab20/src/ur7e_sim/outputs/rl/report_45min.json">First policy</a> · <a href="https://github.com/abath104/106a-labs/blob/multiview-estimation/lab20/src/ur7e_sim/outputs/rl/report.json">Refined policy</a> · <a href="https://github.com/abath104/106a-labs/blob/multiview-estimation/lab20/src/ur7e_sim/outputs/rl_trajectory_gpu256_20261128_005956/metrics.csv">3D training</a></small>
   </>
 }
 
 const subsystems = ['Perception', 'Trajectory Planning', 'Reinforcement Learning', 'Hardware']
-const choices = <>
-  <p>Please begin by explaining your final design, using photos or diagrams to show how it works. Then document the design choices you made and the tradeoffs you considered.</p>
-  <p>(b) Describe the design you chose.</p>
-  <p>(c) What design choices did you make when you formulated your design? What trade-offs did you have to make?</p>
-</>
-const software = <p>(c) Describe any software you wrote in detail. Illustrate with diagrams, flow charts, and/or other appropriate visuals. This includes launch files, URDFs, etc.</p>
 
 export const design = [
   { name: 'Design and Success Criteria', content: <DesignCriteria/> },
   { name: 'Design Choices + Tradeoffs', target: 'perception' },
   ...subsystems.map(name => ({
     name, nested: true,
-    content: name === 'Reinforcement Learning' ? <LearningDesign/> : name === 'Perception' ? <PerceptionChoices/> : name === 'Hardware' ? <HardwareDesign/> : choices
+    content: name === 'Reinforcement Learning' ? <LearningDesign/> : name === 'Perception' ? <PerceptionChoices/> : name === 'Hardware' ? <HardwareDesign/> : <TrajectoryDesign/>
   })),
   { name: 'Evaluating Design Choices', content: <p>(d) How do these design choices impact how well the project meets design criteria that would be encountered in a real engineering application, such as robustness, durability, and efficiency?</p> },
 ]
@@ -214,7 +209,7 @@ export const design = [
 export const implementation = [
   { name: 'System Overview', content: <p>(d) How does your complete system work? Describe each step.</p> },
   { name: 'Perception', content: <PerceptionImplementation/> },
-  { name: 'Trajectory Planning', content: software },
+  { name: 'Trajectory Planning', content: <TrajectoryImplementation/> },
   { name: 'Reinforcement Learning', content: <LearningImplementation/> },
   { name: 'Hardware', content: <HardwareImplementation/> },
 ]
@@ -227,10 +222,7 @@ const customGripperTrials = [
 
 export const results = [
   ...[...subsystems.slice(0, 3), 'Full Stack'].map(name => ({
-    name, content: name === 'Perception' ? <PerceptionResults/> : name === 'Reinforcement Learning' ? <LearningResults/> : name === 'Full Stack' ? <FullStackResults/> : <>
-      <p>(a) How well did your project work? What tasks did it perform?</p>
-      <p>(b) Illustrate with pictures{name === 'Full Stack' && ' and at least one video'}.</p>
-    </>,
+    name, content: name === 'Perception' ? <PerceptionResults/> : name === 'Reinforcement Learning' ? <LearningResults/> : name === 'Full Stack' ? <FullStackResults/> : <TrajectoryResults/>,
   })),
   { name: 'Initial Custom Gripper Tests', content: <>
     <p>We reused three throw settings calibrated for the parallel-jaw gripper and tested each one with the custom three-finger gripper using a 40 mm ping-pong ball. At each setting, we held the commanded distance fixed for all 10 throws, for a total of 30 attempts. Each linked folder contains all 10 videos for that setting, so readers can compare where the ball landed across repeated throws.</p>
@@ -325,4 +317,5 @@ export function Resources() {
     </ul>
   </section>
 }
+
 
