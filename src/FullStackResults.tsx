@@ -23,45 +23,38 @@ function DemoReview() {
   }
   return <div className="demo-review">
     <div className="demo-metrics"><div><strong>6/6</strong><span>Visible cup entries</span></div><div><strong>2/6</strong><span>Retained through end of clip</span></div></div>
-    <p>Three balls bounced out and one tipped the cup and spilled. The footage does not always show which tag was commanded; these observations measure entry into a cup, not necessarily the intended one, and are not a controlled overall success rate.</p>
-    <video ref={player} controls playsInline preload="metadata" aria-label="Six recorded demo throws with synchronized close-ups" src={new URL('./assets/full-stack/full.mp4',import.meta.url).href} onTimeUpdate={e=>setChapter(Math.max(0,Math.min(6,1+Math.floor((e.currentTarget.currentTime-6.6)/4))))}/>
+    <p>The wrist camera located the cups and the RL policy controlled the swing. Two balls stayed in through the end of the clip, three bounced out and one tipped the cup and spilled.</p>
+    <video ref={player} controls playsInline muted preload="metadata" aria-label="Six recorded cup throws with synchronized close-ups" src={new URL('./assets/full-stack/full.mp4',import.meta.url).href} onTimeUpdate={e=>setChapter(Math.max(0,Math.min(6,1+Math.floor((e.currentTarget.currentTime-6.6)/4))))}/>
     <div className="demo-chapters">{chapters.map((label,i)=><button key={label} aria-pressed={chapter===i} onClick={()=>select(i)}>{label}</button>)}</div>
+    <p className="evidence-note">We counted every visible release, including brief entries. The footage does not always show which tag was commanded, so this documents entry into a cup rather than a controlled accuracy or retention rate.</p>
   </div>
 }
 
 export function FullStackResults() {
   return <div className="full-stack-results">
-    <p>To evaluate the performance of the integrated system, we conducted physical throwing experiments with cups at different positions within the robot's reachable workspace. We assessed whether target perception, trajectory generation, ball pickup, and throwing could operate together as a complete workflow.</p>
-
-    <h3>Experimental demonstration</h3>
-    <p>Each cup was accompanied by an ArUco marker. Once a target was selected, the robot performed the following sequence:</p>
-    <ol>
-      <li>Scan the workspace and estimate the position of the selected marker from multiple viewpoints.</li>
-      <li>Determine a throwing trajectory based on the estimated target position.</li>
-      <li>Retrieve the ball from a predefined pickup location.</li>
-      <li>Execute the throwing trajectory and release the ball towards the target.</li>
-    </ol>
-    <div className="report-figure-grid full-stack-stills">
-      <ReportFigure src={media.perception} alt="UR7e scanning its workspace to localize the selected marker" caption="Target perception and positioning."/>
-      <ReportFigure src={media.pickup} alt="UR7e holding the orange ping-pong ball in its gripper" caption="Ball pickup and preparation."/>
-      <ReportFigure src={media.throwing} alt="Orange ping-pong ball in flight towards the selected cup" caption="Target-directed throw."/>
-    </div>
-
-    <p>We tested the integrated system under three configurations:</p>
-    <ul className="full-stack-configurations">
-      <li><strong>Upper range limits:</strong> targets near the maximum achievable throwing distance.</li>
-      <li><strong>Lower range limits:</strong> targets closer to the robot.</li>
-      <li><strong>Varying target configurations:</strong> different cup locations and ArUco marker orientations.</li>
-    </ul>
-
+    <h3>Demo · the integrated system</h3>
+    <p>The demonstration brought together the wrist-mounted camera, target localization, trajectory planning, reinforcement learning, ball pickup and timed release. The UR7e adapted its throw to tagged cups at different distances and orientations.</p>
     <figure className="report-figure full-stack-demo">
       <DemoButton label="View Full Demo Video"/>
-      <figcaption>Full stack demonstration, from target localization and ball retrieval to throws at varying target positions and marker orientations.</figcaption>
+      <figcaption>Complete demonstration, from the initial camera sweep to the target-directed throws.</figcaption>
     </figure>
-
-    <h3>Results and observations</h3>
+    <details className="demo-setup"><summary>View the setup and demonstration sequence</summary>
+      <div className="report-figure-grid full-stack-stills">
+        <ReportFigure src={media.perception} alt="UR7e scanning its workspace to localize the selected marker" caption="Target perception and positioning."/>
+        <ReportFigure src={media.pickup} alt="UR7e holding the orange ping-pong ball in its gripper" caption="Ball pickup and preparation."/>
+        <ReportFigure src={media.throwing} alt="Orange ping-pong ball in flight towards the selected cup" caption="Target-directed throw."/>
+      </div>
+      <p>We tested upper and lower throwing ranges as well as different cup locations and tag orientations. The ball started at a predefined pickup location.</p>
+    </details>
+    <h3>Recorded cup throws · entry and retention</h3>
     <DemoReview/>
-    <p>The experiments demonstrated the integration of perception, motion planning, and throwing on the UR7e. Rather than relying on a single predetermined throwing trajectory, the system was able to adapt its throws based on the perceived location of the selected target.</p>
-    <p>The demonstration showed the robot performing the complete workflow across different throwing distances, cup locations, and marker orientations. These results demonstrate the feasibility of combining vision-based target localization with optimized throwing trajectories to achieve target-directed robotic throwing.</p>
+    <h3>Post-demo · detailed characterization</h3>
+    <p>Following the demonstration, we characterized the subsystems more closely to understand the factors affecting throwing performance. The board experiment separates landing error from cup localization; it is not another measurement of cup-entry success.</p>
+    <div className="post-demo-links">
+      <a href="#/results/trajectory-planning"><strong>145 throws recorded</strong><span>104 matched trials across eight targets · physical trajectory characterization →</span></a>
+      <a href="#/results/reinforcement-learning"><strong>13.5 mm</strong><span>Adjusted mean landing error after 90 minutes of RL training →</span></a>
+      <a href="#/results/perception"><strong>1.96 cm</strong><span>Median localization error in the later throwing-region survey →</span></a>
+    </div>
+    <p>The custom gripper was also evaluated independently for throwing range in the <a href="#/results/initial-custom-gripper-tests">hardware results</a>. These follow-up studies characterize individual contributions; the cup footage remains the direct evidence of integrated operation.</p>
   </div>
 }
