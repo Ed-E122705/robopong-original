@@ -1,0 +1,35 @@
+/* Keep portrait media at its native proportions to avoid letterboxing. */
+.full-stack-results .full-stack-stills {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+  gap: .75em;
+  width: 100%;
+  justify-items: center;
+  margin-bottom: 1em;
+}
+.full-stack-results .full-stack-stills figure {
+  margin: 0;
+  width: 100%;
+  max-width: 12em;
+  text-align: center;
+}
+.full-stack-results .full-stack-stills img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 480/854;
+  object-fit: cover;
+  background: transparent;
+}
+.full-stack-results figcaption { font-size: .9em }
+.full-stack-results .full-stack-configurations {
+  list-style: disc;
+  padding-left: 1.25em;
+  margin-bottom: 1em;
+}
+.full-stack-results .full-stack-demo {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.full-stack-results .full-stack-demo button { background: var(--pink) }
+.full-stack-results .full-stack-demo dialog { border-color: var(--pink) }
