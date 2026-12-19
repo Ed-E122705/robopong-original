@@ -348,7 +348,7 @@ const gripperAssemblyDownload = new URL('./assets/gripper-stls/RoboPong_Gripper_
 export function Resources() {
   return <section>
     <ul>
-      <li>GitHub Repository <small>Please view README for links to specific launch and config files</small></li>
+      <li><a href="https://github.com/Ed-E122705/robopong-code" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a> <small>Project implementation and README describing the five code branches.</small></li>
       <li><a href="https://docs.google.com/spreadsheets/d/1S8JSjyWpe6aQU66Ei6USpGrREdVZ5F5-tqGGKEfY-u0/edit?usp=sharing">Experimental Data ↗</a></li>
       <li><a href="https://drive.google.com/drive/folders/1uPyHDSDvRp9ArlpC6Abb50vLvXl0tql2?usp=sharing">Photos and Videos ↗</a></li>
     </ul>
