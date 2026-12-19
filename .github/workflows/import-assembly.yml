@@ -1,0 +1,28 @@
+name: Import original assembly STL
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-assembly.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-assembly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Copy and verify the exact original STL
+        run: |
+          path='src/assets/gripper-stls/RoboPong_Gripper_Assembly_REFERENCE.stl'
+          mkdir -p "$(dirname "$path")"
+          curl --fail --location --retry 3 --output "$path" "https://raw.githubusercontent.com/robopong/robopong.github.io/6cce0965789cc88f5bc9207125bc6ad267a670a5/$path"
+          test "$(git hash-object "$path")" = '046a5bfb0b85c2ef236bca00fcfa13894056bc57'
+          git add "$path"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore exact original gripper assembly STL'
+          git push origin HEAD:main

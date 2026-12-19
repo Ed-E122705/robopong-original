@@ -1,0 +1,222 @@
+:root {
+  --mint: #00e58e;
+  --pink: #f6b5d3;
+  --dark-pink: #b32363;
+  --yellow: #fff269;
+  --teal: #007e6c;
+  --paper: #e7e7e7;
+  --accent: var(--mint);
+  --gutter: 5vw;
+  --footer: 13vh;
+  font-family: 'Space Grotesk Variable', sans-serif;
+  color: white;
+  background: black;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, ul { margin: 0 }
+a { color: inherit; text-decoration: none }
+h1, h2 { font-weight: 400; line-height: 1 }
+mark, [aria-current] { background: var(--accent); color: var(--ink, black) }
+mark { padding-inline: .07em }
+
+/* Title and detached colon dot */
+.home {
+  height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6vh;
+  padding-bottom: 6vh;
+}
+.hero { font-size: min(12.7vw, 26vh); letter-spacing: -.065em }
+.smiley { color: var(--smiley, var(--mint)); margin-left: .25em }
+.colon { display: inline-block; position: relative; width: .105em; height: .51em; margin-right: .065em }
+.colon i { position: absolute; inset: 0 0 auto; aspect-ratio: 1; background: currentColor; border-radius: 50% }
+#eye { top: auto; bottom: 0; visibility: hidden }
+button {
+  cursor: pointer;
+  border: 0;
+  font: 500 clamp(18px, 1.55vw, 32px) 'Space Grotesk Variable', sans-serif;
+  letter-spacing: -.035em;
+  padding: .58em 1.05em;
+  background: var(--mint);
+  color: black;
+}
+button span { font-size: .75em; margin-right: .45em }
+dialog { width: min(80vw, 132vh); padding: 0; background: black; color: white; border: 2px solid var(--mint) }
+dialog::backdrop { background: #000c }
+dialog form { display: flex; align-items: center; justify-content: space-between; padding-left: 1em }
+dialog a:hover { text-decoration: underline }
+dialog iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0 }
+
+/* Pixel faces */
+.face { display: block; width: 1.6em }
+.eyes { transform-origin: 50% 20%; animation: blink 7s infinite }
+.reaction, .face:hover path:not(.reaction) { display: none }
+.face:hover .reaction { display: block }
+@keyframes blink { 96%, 100% { transform: scaleY(1) } 98% { transform: scaleY(.08) } }
+.scatter .face { position: absolute; width: 2.35vw }
+.scatter > :nth-child(1) { top: 15%; left: 13%; color: var(--pink) }
+.scatter > :nth-child(2) { top: 10%; left: 68%; color: var(--mint) }
+.scatter > :nth-child(3) { top: 26%; right: 8%; color: var(--yellow) }
+.scatter > :nth-child(4) { bottom: 30%; left: 7%; color: var(--mint) }
+.scatter > :nth-child(5) { bottom: 19%; left: 31%; color: var(--yellow) }
+.scatter > :nth-child(6) { bottom: 25%; right: 17%; color: var(--pink) }
+.cluster { display: flex; width: fit-content; gap: .5em; padding: .3em .55em; font-size: .21em; background: var(--accent); color: var(--ink, black) }
+
+/* Navigation */
+.navigation {
+  position: fixed;
+  inset: auto var(--gutter) 0;
+  height: var(--footer);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.63vw;
+  letter-spacing: -.035em;
+}
+nav a, summary { display: inline-block; padding: .1em .28em; cursor: pointer }
+nav a:not([aria-current], :hover, :focus-visible) { opacity: .63 }
+.ball {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ball, var(--mint));
+  pointer-events: none;
+}
+
+/* Page themes */
+.introduction { --bg: #ffdaeb; --accent: var(--yellow); --smiley: black; --ball: black }
+.design { --bg: var(--mint); --block: var(--teal); --accent: var(--paper) }
+.implementation { --accent: var(--yellow) }
+.results { --bg: #f8ed89; --block: var(--teal); --accent: var(--pink) }
+.conclusion { --bg: var(--paper); --block: var(--pink); --accent: var(--pink) }
+.results { --smiley: #005642; --ball: var(--smiley) }
+.conclusion { --smiley: var(--dark-pink); --ball: var(--dark-pink) }
+.team { --bg: var(--mint); --block: var(--paper); --accent: black; --ink: white }
+.shell:is(.introduction, .design, .results, .conclusion, .team) { color: black }
+.shell:is(.design, .team) .ball { border: 2px solid black }
+.shell:is(.design, .team) .smiley { color: inherit }
+.shell, .report { background: var(--bg, black) }
+.shell { transition: background-color .55s ease-in-out }
+.report {
+  --stair-width: 20%;
+  --stair-height: 42vh;
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  padding: 4vh var(--gutter) var(--footer);
+  display: grid;
+  grid-template-columns: 21vw 1fr;
+  grid-template-rows: 6vh auto minmax(0, 1fr);
+  row-gap: 3vh;
+  align-items: start;
+  animation: wipe .65s ease-in-out;
+}
+.report::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto auto;
+  height: var(--stair-height);
+  width: var(--stair-width);
+  background: var(--block);
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 66.67% 100%, 66.67% 66.67%, 33.33% 66.67%, 33.33% 33.33%, 0 33.33%);
+}
+.logo { font-size: 2.2vw; letter-spacing: -.05em; width: fit-content }
+.display { grid-area: 2/2; font-size: min(4vw, 8vh); text-transform: uppercase; letter-spacing: -.055em }
+.display mark { display: block; width: fit-content }
+.report nav { grid-area: 2/1/4; font-size: min(1.5vw, 2.7vh); padding-right: 1.5vw; letter-spacing: -.035em }
+.nested { padding-left: 1.2em; font-size: .9em }
+ul { list-style: none; padding: 0 }
+ul ul { padding-left: 1em; font-size: .85em }
+li { margin-bottom: .55em }
+section { grid-area: 3/2; height: 100%; overflow: auto; animation: fade .18s ease-out }
+h2 { font-size: 3vw; letter-spacing: -.04em; text-transform: capitalize }
+.team .report > .face {
+  position: absolute;
+  inset: min(3vw, 5vh) min(3vw, 5vh) auto auto;
+  max-width: calc(var(--stair-height) / 3);
+}
+.team .report nav { font-size: min(2vw, 3.6vh) }
+.report section {
+  max-width: 60vw;
+  padding-right: 1.5vw;
+  font-size: clamp(16px, 1.3vw, 22px);
+  line-height: 1.45;
+  scrollbar-color: var(--accent) transparent;
+}
+.design .report section { scrollbar-color: #005642 transparent }
+.report h2 { margin: 0 0 .5em }
+.design h2, .continuous h2 { text-transform: none }
+.design section a, .continuous a { text-decoration: underline }
+.continuous article { display: flow-root; padding-bottom: 1em }
+.continuous article:last-child { min-height: 100% }
+.implementation h3 { color: var(--accent); margin-bottom: .4em }
+code { font-size: .9em }
+.resources section { font-size: clamp(18px, 1.5vw, 26px) }
+.resources small { display: block; width: fit-content; font-size: .65em; background: var(--pink); color: black; padding-inline: .15em }
+.resources section a { color: black; background: var(--accent); padding-inline: .15em }
+.resources section a:hover { background: white }
+.profile h3 { margin: .85em 0 .35em; font-weight: 500 }
+.profile mark { padding: 0 .25em }
+.report p { margin: 0 0 1em }
+.report-figure { margin: 0 0 1em }
+.report-figure img {
+  display: block;
+  width: 100%;
+  max-width: 28em;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: var(--paper);
+}
+.report-figure figcaption { margin-top: .35em }
+.report-figure-wide img { max-width: none; aspect-ratio: auto }
+.report-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr));
+  gap: .75em;
+  margin-bottom: 1em;
+}
+.servo-connection {
+  max-width: 34em;
+  margin: 0 0 1em;
+  text-align: center;
+}
+.servo-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75em;
+}
+.servo-device {
+  border: 1px solid var(--accent);
+  padding: .5em;
+}
+.servo-device span { display: block }
+.servo-cable { padding: .35em 0; color: var(--accent) }
+.servo-cable span { display: block }
+.servo-connection ol { list-style: none; margin: 0; padding: 0 }
+.servo-connection li { margin: 0 }
+.servo-connection figcaption { margin-top: .75em; text-align: left }
+.report-comparison { width: 100%; border-collapse: collapse; margin-bottom: 1em }
+.report-comparison th, .report-comparison td {
+  border-bottom: 1px solid currentColor;
+  padding: .45em .5em .45em 0;
+  text-align: left;
+  vertical-align: top;
+}
+@keyframes fade { from { opacity: 0 } }
+@keyframes wipe {
+  from { clip-path: polygon(-40% 0,-40% 0,-40% 25%,-30% 25%,-30% 50%,-20% 50%,-20% 75%,-10% 75%,-10% 100%,-40% 100%) }
+  to { clip-path: polygon(0 0,100% 0,100% 25%,110% 25%,110% 50%,120% 50%,120% 75%,130% 75%,130% 100%,0 100%) }
+}
+.showcase { padding: 4vh var(--gutter) var(--footer); display: flex; flex-direction: column; gap: 2rem; align-items: start }
+.showcase .navigation { background: black }
+.samples { display: flex; flex-wrap: wrap; gap: 2vw; font-size: 1.4vw }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important }
+}
