@@ -3,6 +3,10 @@ import { HardwareImplementation } from './HardwareImplementation'
 import { PerceptionImplementation } from './PerceptionImplementation'
 import { PerceptionResults } from './PerceptionResults'
 import { FullStackResults } from './FullStackResults'
+import { SystemFlow } from './Motion'
+import { Method, ThrowLab } from './ThrowLab'
+import { Hardware as ThrowAccuracy } from './Accuracy'
+import { PolicyVisual } from './PolicyVisual'
 import { TrajectoryDesign, TrajectoryImplementation, TrajectoryResults } from './TrajectoryPlanning'
 
 function DesignCriteria() {
@@ -33,7 +37,7 @@ function DesignCriteria() {
       <li>Integrate the custom dexterous gripper into the complete autonomous shooting system.</li>
       <li>Compare the custom dexterous gripper against the original parallel gripper in terms of grasp reliability, release consistency, and shooting accuracy.</li>
     </ol>
-    <p>We are happy to report that we met all of our minimum success criteria and our realistic goals! While we made some attempts at our reach goals (see <a href="#/results/reinforcement-learning">Reinforcement Learning under Results</a> for our work on extending to XYZ positions), many of those remain future work.</p>
+    <p>Our physical demonstration addressed the minimum functional criteria, including target localization, gripping, release, and throwing. The recorded footage demonstrates cup entry and retention, but does not establish the original controlled 20-trial or three-position success-rate goals. While we made some attempts at our reach goals (see <a href="#/results/reinforcement-learning">Reinforcement Learning under Results</a> for our work on extending to XYZ positions), many of those remain future work.</p>
     <p>Across our original and new projects, our design criteria remained mostly the same.</p>
     <p><strong>Accuracy.</strong> At a minimum, our priority was to be able to throw a ping-pong ball into a cup at a given XY position. The red Solo cups we used have an opening diameter of 92 mm, while a standard ping-pong ball has a diameter of 40 mm. Assuming a vertically descending ball, we can calculate the maximum allowable horizontal error for the ball to enter the cup without contacting the rim:</p>
     <p>e<sub>max</sub> = (D<sub>cup</sub> − D<sub>ball</sub>) / 2 = (92 − 40) / 2 = 26 mm = <strong>2.6 cm</strong></p>
@@ -114,6 +118,7 @@ function LearningImplementation() {
     <h3>Full 3D trajectory</h3>
     <p><strong>XYZ target → joint curves + release timing → motion checks</strong></p>
     <p>We tested 128 pairs of throws per GPU update. For each target, we varied the joint curves and release timing in opposite directions. The reward difference guided the next update. The planner checks joint limits and clearance before execution.</p>
+    <PolicyVisual/>
     <p><a style={{ textDecoration: 'underline' }} href="#/results/reinforcement-learning">View validation results →</a></p>
   </>
 }
@@ -190,6 +195,12 @@ function LearningResults() {
       <figcaption><small>Black dot = selected checkpoint. Final hit rate at update 7,440 was 42.6%.</small></figcaption>
     </figure>
     <p><strong>Hardware.</strong> We observed successful throws within the trained range. The <a href="#/results/trajectory-planning">matched known-coordinate throwing experiments</a> compare measured first-contact error and repeatability for the deterministic and learned trajectories; these are distinct from cup-entry success rates.</p>
+    <h3>Physical throwing accuracy</h3>
+    <p>Among the 104 matched throws, the adjusted mean first-contact error decreased from 19.5 mm for the deterministic swing to 13.5 mm following 90 minutes of training (31% lower). The 45-minute policy performed worse than the baseline. The sideways correction was estimated from the same trials; these are not absolute cup-entry probabilities. See the <a href="#/results/trajectory-planning">trajectory results</a> for the complete statistics.</p>
+    <ThrowAccuracy/>
+    <h3>Explore the recorded throws</h3>
+    <p>Select a target or individual impact to inspect the original high-speed footage and fitted first contact. The matched subset compares the same eight targets across three policies.</p>
+    <ThrowLab matchedOnly/>
     <small>Simulation logs · <a href="https://github.com/abath104/106a-labs/blob/multiview-estimation/lab20/src/ur7e_sim/outputs/rl/report_45min.json">First policy</a> · <a href="https://github.com/abath104/106a-labs/blob/multiview-estimation/lab20/src/ur7e_sim/outputs/rl/report.json">Refined policy</a> · <a href="https://github.com/abath104/106a-labs/blob/multiview-estimation/lab20/src/ur7e_sim/outputs/rl_trajectory_gpu256_20261128_005956/metrics.csv">3D training</a></small>
   </>
 }
@@ -203,11 +214,28 @@ export const design = [
     name, nested: true,
     content: name === 'Reinforcement Learning' ? <LearningDesign/> : name === 'Perception' ? <PerceptionChoices/> : name === 'Hardware' ? <HardwareDesign/> : <TrajectoryDesign/>
   })),
-  { name: 'Evaluating Design Choices', content: <p>(d) How do these design choices impact how well the project meets design criteria that would be encountered in a real engineering application, such as robustness, durability, and efficiency?</p> },
+  { name: 'Evaluating Design Choices', content: <>
+    <p>To evaluate the individual contributions of each subsystem, we conducted separate experiments characterizing target localization, throwing accuracy, repeatability, and throwing range before evaluating their integration in the end-to-end demonstration.</p>
+    <table className="report-comparison"><thead><tr><th>Experiment</th><th>Objective</th></tr></thead><tbody>
+      <tr><th scope="row"><a href="#/results/perception">Perception</a></th><td>Compare estimated target positions with measured or board-fitted references.</td></tr>
+      <tr><th scope="row"><a href="#/results/trajectory-planning">Throwing motion</a></th><td>Measure first-contact error and repeatability at known target coordinates, independently of target localization.</td></tr>
+      <tr><th scope="row"><a href="#/results/initial-custom-gripper-tests">Gripper</a></th><td>Compare throwing range using the same commanded distance settings.</td></tr>
+      <tr><th scope="row"><a href="#/results/full-stack">Full stack</a></th><td>Observe integration of target localization, pickup, planning and execution.</td></tr>
+    </tbody></table>
+    <h3>Controlled throwing experiments</h3>
+    <p>We reviewed 145 throws recorded at 240 fps. The matched comparison retains 104 throws at eight common targets, excluding 33 earlier grip trials and eight throws at a target without a matched baseline. Accuracy and repeatability are reported separately.</p>
+    <Method/>
+    <h3>Engineering tradeoffs</h3>
+    <p>Multiple views increase localization time but reduce extreme estimates. A repeatable calibrated swing narrows the learning problem, while learned corrections address residual trajectory error. The custom gripper extends range but requires its own calibration. These experiments evaluate accuracy and robustness under the tested conditions; they do not establish long-term durability or cycle-time improvements.</p>
+  </> },
 ]
 
 export const implementation = [
-  { name: 'System Overview', content: <p>(d) How does your complete system work? Describe each step.</p> },
+  { name: 'System Overview', content: <>
+    <p>The perception system estimates the selected cup's position in the robot base frame. The throwing planner converts that target into a calibrated swing; the learned policy supplies residual corrections, and the UR7e executes the pickup, swing and timed release. A separate offline measurement process characterizes the landing positions.</p>
+    <SystemFlow/>
+    <p>Each subsystem is explained in the following sections. The custom three-finger gripper was evaluated separately from the integrated Hand-E demonstration.</p>
+  </> },
   { name: 'Perception', content: <PerceptionImplementation/> },
   { name: 'Trajectory Planning', content: <TrajectoryImplementation/> },
   { name: 'Reinforcement Learning', content: <LearningImplementation/> },
@@ -247,6 +275,15 @@ export const results = [
         ))}
       </tbody>
     </table>
+    <figure className="range-chart">
+      <figcaption><strong>Throwing range at the three tested command settings</strong></figcaption>
+      <div className="range-key"><span>Parallel-jaw setting</span><span>Measured three-finger range</span></div>
+      {customGripperTrials.map(({setting,range})=><div key={setting} className="range-pair">
+        <strong>{setting} setting</strong>
+        <div className="range-line"><i style={{width:parseFloat(setting)/2*100+'%',background:'#007e6c'}}/><span>{setting}</span></div>
+        <div className="range-line"><i style={{width:parseFloat(range)/2*100+'%',background:'#b32363'}}/><span>{range}</span></div>
+      </div>)}
+    </figure>
     <h3>Effect on the throw trajectory</h3>
     <p>The existing arm motion sent the ball 9 to 46 cm beyond the parallel-jaw calibration, with the largest difference at the farthest setting. That shifted where the ball landed relative to the target cup, so the three-finger gripper needed its own range calibration.</p>
     <p>One possible explanation is that the independently driven fingers could apply more torque while the rear finger supported the ball through the swing. This may have changed the ball’s release speed or angle. These trials measured range, so they could not isolate the effect of torque.</p>
@@ -254,7 +291,16 @@ export const results = [
 ]
 
 export const conclusion = [
-  { name: 'Discussion', content: <p>(a) Discuss your results. How well did your finished solution meet your design criteria?</p> },
+  { name: 'Discussion', content: <>
+    <p>RoboPong demonstrated how perception, trajectory planning, reinforcement learning and custom end-effector design can work together to address the challenges of precise robotic throwing. The characterization experiments help separate the effects of these contributions.</p>
+    <h3>Perception and throwing accuracy</h3>
+    <p>The reported mean horizontal localization error decreased from 3.88 cm in the initial pen tests to 1.97 cm in the later board survey. The reference methods and sampled positions differed, so this describes the observed progression rather than an isolated controlled improvement. The remaining systematic offset motivates further camera-mount calibration. Its direction can reinforce or cancel throwing error, so the magnitudes should not simply be added or subtracted.</p>
+    <h3>Trajectory planning and learning</h3>
+    <p>Calibrating the release state gave us a repeatable baseline. Across the 104 comparable physical throws, the 90-minute learned policy reduced adjusted mean first-contact error from 19.5 to 13.5 mm and repeat spread from 10.8 to 9.0 mm. The 45-minute policy did not improve on the baseline. Together with the simulation validation, this demonstrates the potential of combining deterministic planning with residual learning, while the shared-bias correction does not establish absolute accuracy.</p>
+    <h3>Hardware and integration</h3>
+    <p>The custom three-finger gripper increased range at all three tested settings, reaching 1.96 m at the highest setting. It remains to be independently calibrated and evaluated for accuracy and repeatability. The integrated Hand-E demonstration showed the robot adapting throws to different perceived cup locations: six visible throws entered a cup, two remained, three bounced out and one tipped the cup. The footage does not always identify the commanded tag, and the six attempts are not sufficient to validate the original controlled success-rate goals.</p>
+    <p>The project demonstrates the feasibility of target-directed throwing and the value of independently characterizing its subsystems. More robust release and retention, independent camera calibration, and systematic end-to-end trials would help establish performance against the remaining quantitative criteria.</p>
+  </> },
   { name: 'Challenges', content: <>
     <h3>Workspace Limitations</h3>
     <p>Our experiments were limited to the space surrounding the robot's existing lab workstation. The wired connections between the robot's hub and the control computer made relocating the robot impractical without reconfiguring the setup. This restricted the available throwing area and the range of target positions we could test.</p>

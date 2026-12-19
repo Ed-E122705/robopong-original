@@ -1,3 +1,4 @@
+import { Gripper } from './Gripper'
 import { ReportFigure } from './ReportMedia'
 
 const parts = [
@@ -79,6 +80,8 @@ export function HardwareImplementation() {
         alt={`CAD view of ${name}.`} caption={<><strong>{name}</strong><br/>{description}</>}/>)}
     </div>
     <h3>2. Exploded assembly</h3>
+    <p>Rotate the three-dimensional model, separate the printed components using the explosion slider, or isolate one component to examine the design.</p>
+    <Gripper/>
     <ReportFigure wide src={new URL('./assets/implementation/exploded-gripper.webp', import.meta.url).href}
       alt="Exploded CAD view of the Hand-E housing, wrist plate, and all three separated direct-drive finger modules."
       caption="The Hand-E housing sits above the wrist plate. The three modules separate around the plate to expose their cradles, servos, retaining bars, output horns, and fingers. Fasteners are shown in the parts gallery."/>

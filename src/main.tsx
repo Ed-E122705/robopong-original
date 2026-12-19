@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/space-grotesk'
 import './style.css'
+import './combined.css'
 import { DemoButton, DisplayHeading, FaceCluster, Showcase, Wordmark } from './ui'
 import { MainNavigation, pages } from './Navigation'
 import { team, TeamProfile } from './Team'
@@ -34,6 +35,7 @@ function Introduction() {
     <p>A standard ping-pong ball is <a href="https://db.ittf.com/sites/default/files/public/2026-02/2026_Statutes_v1_consolidated_clean.pdf#page=39">40 mm across and weighs just 2.7 g</a>. Its large area relative to its mass means <a href="https://arxiv.org/pdf/1903.11239#page=2">drag can sharply reduce its forward speed</a>, bringing it down well short of a gravity-only prediction. With just 26 mm of clearance on either side of a centered ball in a 92 mm cup, even a small range error can cause a miss.</p>
     <p>For a sorting robot, we could calibrate a baseline throw for each type of part and use residual learning to compensate for differences in grip and flight.</p>
     <h3>Related work</h3>
+    <p>Whereas bin-sorting studies often report whether an object reaches the correct bin, our known-coordinate board experiments measure the distance between its first contact and the commanded target. Our cup demonstration is a separate end-to-end assessment.</p>
     <p>In 2025, students in our UC Berkeley EECS C106A/206A course attempted a similar UR7e ping-pong throw in TOSS2. The studies below used different projectiles and targets, so their results are not directly comparable.</p>
     <div role="region" aria-label="Related work comparison" tabIndex={0} style={{ overflowX: 'auto' }}>
       <table className="report-comparison" style={{ minWidth: '32em' }}>
@@ -101,7 +103,13 @@ function Home() {
   return <main className="home">
     <FaceCluster scattered/>
     <Wordmark hero/>
+    <p className="home-tagline">How accurately can a robotic arm perceive, plan and learn to throw?</p>
     <DemoButton/>
+    <div className="home-highlights">
+      <a href="#/results/reinforcement-learning"><strong>13.5 mm</strong><span>Adjusted mean landing error · 90 min RL</span></a>
+      <a href="#/results/reinforcement-learning"><strong>31%</strong><span>Lower adjusted mean error than deterministic</span></a>
+      <a href="#/results/initial-custom-gripper-tests"><strong>1.96 m</strong><span>Three-finger range at highest tested setting</span></a>
+    </div>
   </main>
 }
 
